@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div>
+            <h1>Money<span>Flow.</span></h1>
+            <p>dibuat oleh hanan</p>
+        </div>
+        <div class="profile-icon">MF</div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE</p>
+                <h2>Kelola Uangmu Lebih Baik!</h2>
+                <p>Atur keuangan, pantau pengeluaran, dan capai target tabunganmu.</p>
+            </div>
+        </section>
+
+        <!-- PENGATURAN PROFIL -->
+        <section class="panel">
+            <h2>Pengaturan Keuangan</h2>
+
+            <label for="profile">Pilih Jenis Pengguna</label>
+            <select id="profile">
+                <option value="pelajar">Pelajar</option>
+                <option value="mahasiswa">Mahasiswa</option>
+                <option value="pekerja">Pekerja</option>
+                <option value="keluarga">Keluarga</option>
+                <option value="freelancer">Freelancer</option>
+            </select>
+
+            <label for="income">Pemasukan Bulanan (Rp)</label>
+            <input type="number" id="income" min="0"
+                   placeholder="Contoh: 1000000">
+
+            <button id="saveBudget">Simpan Pengaturan</button>
+            <p id="profileInfo" class="info"></p>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Dashboard Keuangan</h2>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card blue">
+                    <span>Total Pemasukan</span>
+                    <h3 id="totalIncome">Rp0</h3>
+                    <small>Pemasukan bulanan</small>
+                </div>
+
+                <div class="summary-card red">
+                    <span>Total Pengeluaran</span>
+                    <h3 id="totalExpense">Rp0</h3>
+                    <small>Uang yang sudah digunakan</small>
+                </div>
+
+                <div class="summary-card green">
+                    <span>Sisa Uang</span>
+                    <h3 id="remaining">Rp0</h3>
+                    <small>Saldo setelah pengeluaran</small>
+                </div>
+
+                <div class="summary-card purple">
+                    <span>Anggaran Tabungan</span>
+                    <h3 id="savingBudget">Rp0</h3>
+                    <small>Target alokasi bulanan</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANGGARAN -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BUDGET PLANNER</p>
+                    <h2>Pembagian Anggaran</h2>
+                </div>
+            </div>
+
+            <p class="muted">
+                Anggaran otomatis disesuaikan dengan profil pengguna.
+            </p>
+
+            <div id="budgetList" class="budget-list"></div>
+        </section>
+
+        <!-- PENGELUARAN -->
+        <section class="panel">
+            <p class="eyebrow">EXPENSE TRACKER</p>
+            <h2>Catat Pengeluaran</h2>
+
+            <form id="expenseForm">
+                <label for="expenseName">Nama Pengeluaran</label>
+                <input type="text" id="expenseName"
+                       placeholder="Contoh: Beli makan" required>
+
+                <label for="expenseCategory">Kategori</label>
+                <select id="expenseCategory"></select>
+
+                <label for="expenseAmount">Jumlah (Rp)</label>
+                <input type="number" id="expenseAmount"
+                       min="1" placeholder="Contoh: 15000" required>
+
+                <button type="submit">+ Tambahkan Pengeluaran</button>
+            </form>
+
+            <h3 class="subheading">Riwayat Pengeluaran</h3>
+            <div id="expenseHistory" class="history">
+                <p class="muted">Belum ada pengeluaran.</p>
+            </div>
+        </section>
+
+        <!-- TARGET TABUNGAN -->
+        <section class="panel">
+            <p class="eyebrow">SAVING GOALS</p>
+            <h2>Target Tabungan</h2>
+
+            <label for="savingTarget">Target Tabungan (Rp)</label>
+            <input type="number" id="savingTarget"
+                   min="1" placeholder="Contoh: 1000000">
+
+            <label for="currentSaving">Tabungan Saat Ini (Rp)</label>
+            <input type="number" id="currentSaving"
+                   min="0" placeholder="Contoh: 200000">
+
+            <button id="updateSaving">Perbarui Target</button>
+
+            <div class="saving-box">
+                <div class="saving-info">
+                    <span>Progres Tabungan</span>
+                    <strong id="savingPercent">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="savingProgress"></div>
+                </div>
+
+                <p id="savingMessage" class="muted">
+                    Mulai buat target tabunganmu!
+                </p>
+            </div>
+        </section>
+
+        <!-- TIPS -->
+        <section class="tips">
+            <h2>💡 Tips Mengatur Keuangan</h2>
+            <p id="moneyTip">
+                Catat setiap pengeluaran agar kamu mengetahui
+                ke mana uangmu digunakan.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MoneyFlow. © 2026 | Personal Finance Management</p>
+        <p>Kelola uang hari ini, siapkan masa depan.</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
